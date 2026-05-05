@@ -1,0 +1,18 @@
+Model Evaluation Report
+========================================
+Accuracy: 0.9591602716768104
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.94      0.98      0.96      5658
+           1       0.98      0.93      0.96      5679
+
+    accuracy                           0.96     11337
+   macro avg       0.96      0.96      0.96     11337
+weighted avg       0.96      0.96      0.96     11337
+
+
+Confusion Matrix:
+[[5565   93]
+ [ 370 5309]]

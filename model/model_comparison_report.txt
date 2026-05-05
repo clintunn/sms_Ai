@@ -1,0 +1,263 @@
+Multi-model evaluation report
+========================================================================
+Generated (UTC): 2026-04-09T08:51:00.163430+00:00
+Data file: data/cleaned_dataset.csv
+Rows in dataset: 56683
+Train size: 45346  Test size: 11337
+Split: test_size=0.2, stratify=y, random_state=42
+Vectorizer kwargs: {'stop_words': 'english', 'max_features': 5000}
+
+Interpretation: larger positive generalization gaps (train − test) on this single split
+often indicate more overfitting; this is descriptive only, not a formal test.
+
+MODEL: Naive Bayes
+========================================================================
+Estimator: MultinomialNB()
+Fit time (s): 0.0306
+
+Train-set metrics
+  Accuracy:           0.959092
+  Balanced accuracy:  0.959137
+  ROC-AUC (class 1):  0.995004
+  Avg precision (1): 0.994820
+  Macro F1:           0.959072
+  Weighted F1:        0.959070
+
+Test-set metrics
+  Accuracy:           0.959160
+  Balanced accuracy:  0.959205
+  ROC-AUC (class 1):  0.995085
+  Avg precision (1): 0.994985
+  Macro F1:           0.959139
+  Weighted F1:        0.959138
+
+Generalization gap (train − test)
+  Accuracy:           -0.000068
+  Balanced accuracy:  -0.000069
+  ROC-AUC (class 1):  -0.000081
+  Avg precision (1): -0.000165
+  Macro F1:           -0.000067
+  Weighted F1:        -0.000067
+
+Classification report (test set)
+              precision    recall  f1-score   support
+
+    safe (0)     0.9377    0.9836    0.9601      5658
+phishing (1)     0.9828    0.9348    0.9582      5679
+
+    accuracy                         0.9592     11337
+   macro avg     0.9602    0.9592    0.9591     11337
+weighted avg     0.9603    0.9592    0.9591     11337
+
+
+Confusion matrix (rows = true label, columns = predicted label):
+          pred_0  pred_1
+true_0  5565  93
+true_1  370  5309
+
+MODEL: Logistic Regression
+========================================================================
+Estimator: LogisticRegression(max_iter=1000, random_state=42)
+Fit time (s): 0.2279
+
+Train-set metrics
+  Accuracy:           0.988908
+  Balanced accuracy:  0.988906
+  ROC-AUC (class 1):  0.999196
+  Avg precision (1): 0.999206
+  Macro F1:           0.988907
+  Weighted F1:        0.988907
+
+Test-set metrics
+  Accuracy:           0.983329
+  Balanced accuracy:  0.983331
+  ROC-AUC (class 1):  0.998315
+  Avg precision (1): 0.998389
+  Macro F1:           0.983329
+  Weighted F1:        0.983329
+
+Generalization gap (train − test)
+  Accuracy:           +0.005579
+  Balanced accuracy:  +0.005574
+  ROC-AUC (class 1):  +0.000881
+  Avg precision (1): +0.000817
+  Macro F1:           +0.005579
+  Weighted F1:        +0.005579
+
+Classification report (test set)
+              precision    recall  f1-score   support
+
+    safe (0)     0.9820    0.9846    0.9833      5658
+phishing (1)     0.9846    0.9820    0.9833      5679
+
+    accuracy                         0.9833     11337
+   macro avg     0.9833    0.9833    0.9833     11337
+weighted avg     0.9833    0.9833    0.9833     11337
+
+
+Confusion matrix (rows = true label, columns = predicted label):
+          pred_0  pred_1
+true_0  5571  87
+true_1  102  5577
+
+MODEL: Linear SVM
+========================================================================
+Estimator: LinearSVC(random_state=42)
+Fit time (s): 0.5833
+
+Train-set metrics
+  Accuracy:           0.997398
+  Balanced accuracy:  0.997398
+  ROC-AUC (class 1):  0.999938
+  Avg precision (1): 0.999938
+  Macro F1:           0.997398
+  Weighted F1:        0.997398
+
+Test-set metrics
+  Accuracy:           0.986681
+  Balanced accuracy:  0.986682
+  ROC-AUC (class 1):  0.998641
+  Avg precision (1): 0.998584
+  Macro F1:           0.986681
+  Weighted F1:        0.986681
+
+Generalization gap (train − test)
+  Accuracy:           +0.010717
+  Balanced accuracy:  +0.010716
+  ROC-AUC (class 1):  +0.001298
+  Avg precision (1): +0.001354
+  Macro F1:           +0.010717
+  Weighted F1:        +0.010717
+
+Classification report (test set)
+              precision    recall  f1-score   support
+
+    safe (0)     0.9861    0.9873    0.9867      5658
+phishing (1)     0.9873    0.9861    0.9867      5679
+
+    accuracy                         0.9867     11337
+   macro avg     0.9867    0.9867    0.9867     11337
+weighted avg     0.9867    0.9867    0.9867     11337
+
+
+Confusion matrix (rows = true label, columns = predicted label):
+          pred_0  pred_1
+true_0  5586  72
+true_1  79  5600
+
+MODEL: Random Forest
+========================================================================
+Estimator: RandomForestClassifier(n_jobs=-1, random_state=42)
+Fit time (s): 14.0286
+
+Train-set metrics
+  Accuracy:           0.999956
+  Balanced accuracy:  0.999956
+  ROC-AUC (class 1):  0.999989
+  Avg precision (1): 0.999988
+  Macro F1:           0.999956
+  Weighted F1:        0.999956
+
+Test-set metrics
+  Accuracy:           0.980242
+  Balanced accuracy:  0.980261
+  ROC-AUC (class 1):  0.998568
+  Avg precision (1): 0.998577
+  Macro F1:           0.980240
+  Weighted F1:        0.980240
+
+Generalization gap (train − test)
+  Accuracy:           +0.019714
+  Balanced accuracy:  +0.019695
+  ROC-AUC (class 1):  +0.001421
+  Avg precision (1): +0.001411
+  Macro F1:           +0.019716
+  Weighted F1:        +0.019716
+
+Classification report (test set)
+              precision    recall  f1-score   support
+
+    safe (0)     0.9706    0.9905    0.9804      5658
+phishing (1)     0.9903    0.9701    0.9801      5679
+
+    accuracy                         0.9802     11337
+   macro avg     0.9804    0.9803    0.9802     11337
+weighted avg     0.9804    0.9802    0.9802     11337
+
+
+Confusion matrix (rows = true label, columns = predicted label):
+          pred_0  pred_1
+true_0  5604  54
+true_1  170  5509
+
+MODEL: KNN
+========================================================================
+Estimator: KNeighborsClassifier(n_jobs=-1)
+Fit time (s): 0.0197
+
+Train-set metrics
+  Accuracy:           0.811538
+  Balanced accuracy:  0.811191
+  ROC-AUC (class 1):  0.995086
+  Avg precision (1): 0.993008
+  Macro F1:           0.804557
+  Weighted F1:        0.804626
+
+Test-set metrics
+  Accuracy:           0.764664
+  Balanced accuracy:  0.764233
+  ROC-AUC (class 1):  0.881505
+  Avg precision (1): 0.810308
+  Macro F1:           0.750965
+  Weighted F1:        0.751073
+
+Generalization gap (train − test)
+  Accuracy:           +0.046874
+  Balanced accuracy:  +0.046958
+  ROC-AUC (class 1):  +0.113581
+  Avg precision (1): +0.182700
+  Macro F1:           +0.053592
+  Weighted F1:        +0.053552
+
+Classification report (test set)
+              precision    recall  f1-score   support
+
+    safe (0)     0.9950    0.5311    0.6926      5658
+phishing (1)     0.6810    0.9974    0.8094      5679
+
+    accuracy                         0.7647     11337
+   macro avg     0.8380    0.7642    0.7510     11337
+weighted avg     0.8377    0.7647    0.7511     11337
+
+
+Confusion matrix (rows = true label, columns = predicted label):
+          pred_0  pred_1
+true_0  3005  2653
+true_1  15  5664
+
+
+SUMMARY (sorted by test accuracy, descending)
+========================================================================================================================
+Model                     TrAcc    TeAcc   AccGap   BalAcc  ROC-AUC  MacroF1   MF1Gap   Fit(s)
+------------------------------------------------------------------------------------------------------------------------
+Linear SVM               0.9974   0.9867  +0.0107   0.9867   0.9986   0.9867  +0.0107    0.583
+Logistic Regression      0.9889   0.9833  +0.0056   0.9833   0.9983   0.9833  +0.0056    0.228
+Random Forest            1.0000   0.9802  +0.0197   0.9803   0.9986   0.9802  +0.0197   14.029
+Naive Bayes              0.9591   0.9592  -0.0001   0.9592   0.9951   0.9591  -0.0001    0.031
+KNN                      0.8115   0.7647  +0.0469   0.7642   0.8815   0.7510  +0.0536    0.020
+
+SUMMARY (sorted by macro F1, descending)
+========================================================================
+  Linear SVM: macro F1 = 0.986681, acc gap = +0.010717, macro F1 gap = +0.010717
+  Logistic Regression: macro F1 = 0.983329, acc gap = +0.005579, macro F1 gap = +0.005579
+  Random Forest: macro F1 = 0.980240, acc gap = +0.019714, macro F1 gap = +0.019716
+  Naive Bayes: macro F1 = 0.959139, acc gap = -0.000068, macro F1 gap = -0.000067
+  KNN: macro F1 = 0.750965, acc gap = +0.046874, macro F1 gap = +0.053592
+
+SUMMARY (sorted by accuracy gap train−test, ascending; smaller gap → less spread)
+========================================================================
+  Naive Bayes: acc gap = -0.000068, train acc = 0.959092, test acc = 0.959160
+  Logistic Regression: acc gap = +0.005579, train acc = 0.988908, test acc = 0.983329
+  Linear SVM: acc gap = +0.010717, train acc = 0.997398, test acc = 0.986681
+  Random Forest: acc gap = +0.019714, train acc = 0.999956, test acc = 0.980242
+  KNN: acc gap = +0.046874, train acc = 0.811538, test acc = 0.764664
